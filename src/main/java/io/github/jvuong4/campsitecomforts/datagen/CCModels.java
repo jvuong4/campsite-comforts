@@ -5,7 +5,9 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 
 public class CCModels extends FabricModelProvider {
 	public CCModels(FabricPackOutput output) {
@@ -15,14 +17,19 @@ public class CCModels extends FabricModelProvider {
 
 	@Override
 	public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
-		// ...public abstract void generateBlockStateModels(BlockModelGenerators blockModelGenerators);
+		//cattail is freaky
+		//blockModelGenerators.createDoublePlant(CCBlocks.CATTAILS, BlockModelGenerators.PlantType.TINTED);
 
-		blockModelGenerators.createDoublePlant(CCBlocks.CATTAILS, BlockModelGenerators.PlantType.TINTED);
 	}
 
 
 	@Override
 	public void generateItemModels(ItemModelGenerators itemModelGenerator) {
-		// ...
+		//cattail is freaky
+		//final Identifier CattailModel = ModelTemplates.FLAT_ITEM.
+		//itemModelGenerator.createFlatItemModel(CCBlocks.CATTAILS.asItem(), ModelTemplates.FLAT_ITEM);
+
+
+
 	}
 }

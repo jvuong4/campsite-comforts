@@ -19,14 +19,35 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 
 import java.util.function.Function;
 
 public class CCBlocks {
 
-	public static Cattails CATTAILS = register("cattails", p -> new Cattails(p),
-		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).pushReaction(PushReaction.POPPED), true);
+	public static Cattails CATTAILS = registerPlant("cattails", p -> new Cattails(p),
+		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
+
+	private static <T extends Block> T registerPlant(String name, Function<BlockBehaviour.Properties, T> blockFactory, BlockBehaviour.Properties settings, boolean shouldRegisterItem, ResourceKey<ContextIntProvider> compostLevel) {
+		// Create a registry key for the block
+		ResourceKey<Block> blockKey = keyOfBlock(name);
+		// Create the block instance
+		T block = blockFactory.apply(settings.setId(blockKey));
+
+		// Sometimes, you may not want to register an item for the block.
+		// Eg: if it's a technical block like `minecraft:moving_piston` or `minecraft:end_gateway`
+		if (shouldRegisterItem) {
+			// Items need to be registered with a different type of registry key, but the ID
+			// can be the same.
+			ResourceKey<Item> itemKey = keyOfItem(name);
+
+			BlockItem blockItem = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix().compostable(compostLevel));
+			Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
+		}
+		return Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
+	}
 
 	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> blockFactory, BlockBehaviour.Properties settings, boolean shouldRegisterItem) {
 		// Create a registry key for the block

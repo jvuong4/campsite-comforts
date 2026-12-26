@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "campsite_comforts:block/cattails"
+    "type": "model",
+    "model": "campsite_comforts:item/cattails"
   }
 }

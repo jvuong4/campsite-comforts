@@ -13,6 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -83,11 +84,6 @@ public class Cattails extends DoublePlantBlock implements SimpleWaterloggedBlock
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-
-	}
-
-	@Override
 	public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state, final BonemealSource source) {
 		return this.hasOtherHalf(level, pos, state);
 	}
@@ -95,6 +91,11 @@ public class Cattails extends DoublePlantBlock implements SimpleWaterloggedBlock
 	@Override
 	public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
 		return true;
+	}
+
+	@Override
+	public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state, final BonemealSource source) {
+		popResource(level, pos, new ItemStack(this));
 	}
 
 	@Override
