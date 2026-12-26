@@ -2,6 +2,7 @@ package io.github.jvuong4.campsitecomforts.registry;
 
 import io.github.jvuong4.campsitecomforts.CampsiteComforts;
 import io.github.jvuong4.campsitecomforts.blocks.*;
+import io.github.jvuong4.campsitecomforts.items.CattailsItem;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.impl.datagen.client.SoundTypeBuilderImpl;
 import net.minecraft.core.Registry;
@@ -10,10 +11,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -27,8 +27,27 @@ import java.util.function.Function;
 
 public class CCBlocks {
 
-	public static Cattails CATTAILS = registerPlant("cattails", p -> new Cattails(p),
+	public static Cattails CATTAILS = registerCattail("cattails", p -> new Cattails(p),
 		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
+
+	private static <T extends Block> T registerCattail(String name, Function<BlockBehaviour.Properties, T> blockFactory, BlockBehaviour.Properties settings, boolean shouldRegisterItem, ResourceKey<ContextIntProvider> compostLevel) {
+		ResourceKey<Block> blockKey = keyOfBlock(name);
+		T block = blockFactory.apply(settings.setId(blockKey));
+		if (shouldRegisterItem) {
+			ResourceKey<Item> itemKey = keyOfItem(name);
+			CattailsItem blockItem = new CattailsItem(block, new CattailsItem.Properties()
+				.setId(itemKey)
+				.useBlockDescriptionPrefix()
+				.compostable(compostLevel)
+				//.useCooldown(0.2f)
+				.food(new FoodProperties.Builder()
+						.nutrition(1).saturationModifier(0.2f).alwaysEdible().build(),
+					Consumable.builder()
+						.consumeSeconds(0.8F).build()));
+			Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
+		}
+		return Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
+	}
 
 	private static <T extends Block> T registerPlant(String name, Function<BlockBehaviour.Properties, T> blockFactory, BlockBehaviour.Properties settings, boolean shouldRegisterItem, ResourceKey<ContextIntProvider> compostLevel) {
 		// Create a registry key for the block
