@@ -35,7 +35,7 @@
 			"io.github.jvuong4.campsitecomforts.client.CampsiteComfortsClient"
 		],
 		"fabric-datagen": [
-			"com.example.ExampleModDataGenerator"
+			"io.github.jvuong4.campsitecomforts.datagen.CampsiteComfortsDatagen"
 		]
 	}
 }

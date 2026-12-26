@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "campsite_comforts:block/cattails_bottom"
+    },
+    "half=upper": {
+      "model": "campsite_comforts:block/cattails_top"
+    }
+  }
+}

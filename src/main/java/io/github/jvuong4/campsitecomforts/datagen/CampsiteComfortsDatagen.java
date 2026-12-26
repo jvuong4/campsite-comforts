@@ -9,7 +9,9 @@ public class CampsiteComfortsDatagen implements DataGeneratorEntrypoint {
 	public void onInitializeDataGenerator(FabricDataGenerator generator) {
 
 		FabricDataGenerator.Pack pack = generator.createPack();
-		//pack.addProvider(AdvancementsProvider::new);
+		pack.addProvider(CCModels::new);
 	}
+
+	
 
 }
