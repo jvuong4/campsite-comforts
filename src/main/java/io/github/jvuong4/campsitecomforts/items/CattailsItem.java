@@ -28,11 +28,11 @@ public class CattailsItem extends BlockItem {
 		if(level instanceof ServerLevel serverLevel) {
 			Vec3 viewVector = entity.getViewVector(1.0F);
 
-			serverLevel.sendParticles(ParticleTypes.POOF,
+			serverLevel.sendParticles(ParticleTypes.DUST_PLUME,
 				entity.getX() + viewVector.x * 0.5,
 				entity.getEyeY() + viewVector.y * 0.5,
 				entity.getZ() + viewVector.z * 0.5,
-				10, 0.5, 0.5, 0.5, 0.0);
+				10, 0.3, 0.2, 0.3, 0.0);
 
 			DamageSource damageSource = entity.damageSources().cactus();
 			entity.hurtServer(serverLevel,damageSource,1f);
