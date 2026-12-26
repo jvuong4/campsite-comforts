@@ -14,5 +14,6 @@ public class CampsiteComforts implements ModInitializer {
 		LOGGER.info("[Campsite Comforts] roasting marshmallows by the fire...");
 
 		CCDataComponents.init();
+		CCBlocks.init();
 	}
 }
