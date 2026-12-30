@@ -1,1 +1,7 @@
 // 26.4.1	-999999999-01-01T00:00:00	Campsite Comforts/Model Definitions
+96c5d9f998ad5f92b815ff4225fdf5e3eea9d0ed assets/campsite_comforts/blockstates/foxglove.json
+0e7365f673eb910a7c18a337e9fc82ea1f26f4ab assets/campsite_comforts/blockstates/potted_foxglove.json
+c71e99d3815b877e522c801eea8e7ecf6a22de88 assets/campsite_comforts/items/foxglove.json
+51aa44446a434d7c10aac054ae40989485ecacd5 assets/campsite_comforts/models/block/foxglove.json
+609b05ddfa9ce2ac1f08d2d04417e85215f21bff assets/campsite_comforts/models/block/potted_foxglove.json
+7e378c4253d25c567bd0c6dde76e7cbdec50a4b4 assets/campsite_comforts/models/item/foxglove.json
