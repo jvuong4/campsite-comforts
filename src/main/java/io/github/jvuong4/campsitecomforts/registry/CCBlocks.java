@@ -94,18 +94,9 @@ public class CCBlocks {
 		return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(CampsiteComforts.ID, name));
 	}
 
-	public static final ResourceKey<CreativeModeTab> CUSTOM_CREATIVE_TAB_KEY = ResourceKey.create(
-		BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(CampsiteComforts.ID, "creative_tab")
-	);
-	public static final CreativeModeTab CUSTOM_CREATIVE_TAB = FabricCreativeModeTab.builder()
-		.icon(() -> new ItemStack(CATTAILS))
-		.title(Component.translatable("creativeTab.campsite_comforts"))
-		.displayItems((params, output) -> {
-			output.accept(CATTAILS);
-		})
-		.build();
+
 
 	public static void init() {
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CUSTOM_CREATIVE_TAB_KEY, CUSTOM_CREATIVE_TAB);
+
 	}
 }

@@ -15,5 +15,6 @@ public class CampsiteComforts implements ModInitializer {
 
 		CCDataComponents.init();
 		CCBlocks.init();
+		CCItems.init();
 	}
 }

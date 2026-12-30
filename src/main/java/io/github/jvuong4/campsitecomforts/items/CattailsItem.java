@@ -24,7 +24,6 @@ public class CattailsItem extends BlockItem {
 
 	@Override
 	public ItemStack finishUsingItem(final ItemStack itemStack, final Level level, final LivingEntity entity) {
-		//Consumable consumable = (Consumable)itemStack.get(DataComponents.CONSUMABLE);
 		if(level instanceof ServerLevel serverLevel) {
 			Vec3 viewVector = entity.getViewVector(1.0F);
 
