@@ -8,6 +8,7 @@ import net.fabricmc.fabric.impl.datagen.client.SoundTypeBuilderImpl;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -15,10 +16,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FlowerBlock;
-import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -33,8 +31,22 @@ public class CCBlocks {
 
 	public static FlowerBlock FOXGLOVE = registerPlant("foxglove", p -> new FlowerBlock(MobEffects.SLOWNESS, 11.0F, p),
 		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
+
+	//mushrooms will bonemeal into brown mushrooms for now because i am fake and gay and refuse to make treefeatures
+	//unless someone would like to texture some mushrooms blocks? and build some giant mushrooms
+	public static MushroomBlock MATSUTAKE = registerPlant("matsutake",p -> new MushroomBlock(TreeFeatures.HUGE_BROWN_MUSHROOM, p),
+		BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).postProcess((state, level, pos) -> pos).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
+	public static MushroomBlock CHANTERELLE = registerPlant("chanterelle",p -> new MushroomBlock(TreeFeatures.HUGE_BROWN_MUSHROOM, p),
+		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).postProcess((state, level, pos) -> pos).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
+	//TODO: give button mushrooms unique behavior slighly different from other mushrooms
+		//they need to be able to spread regardless of light level
+	public static MushroomBlock BUTTON_MUSHROOM = registerPlant("button_mushroom",p -> new MushroomBlock(TreeFeatures.HUGE_BROWN_MUSHROOM, p),
+		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).postProcess((state, level, pos) -> pos).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_LOW_MEDIUM);
+
 	public static FlowerPotBlock POTTED_FOXGLOVE = registerPot("potted_foxglove", p -> new FlowerPotBlock(FOXGLOVE, p), Blocks.flowerPotProperties());
-	
+
+	public static FlowerPotBlock POTTED_MATSUTAKE = registerPot("potted_matsutake", p -> new FlowerPotBlock(MATSUTAKE, p), Blocks.flowerPotProperties());
+
 	public static Cattails CATTAILS = registerCattail("cattails", p -> new Cattails(p),
 		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
 
