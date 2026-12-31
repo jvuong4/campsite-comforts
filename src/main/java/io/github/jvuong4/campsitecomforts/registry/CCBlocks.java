@@ -31,8 +31,12 @@ public class CCBlocks {
 
 	public static FlowerBlock FOXGLOVE = registerPlant("foxglove", p -> new FlowerBlock(MobEffects.SLOWNESS, 11.0F, p),
 		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
+	public static FlowerBlock WOLFSBANE = registerPlant("wolfsbane", p -> new FlowerBlock(MobEffects.POISON, 11.0F, p),
+		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
+	public static FlowerBlock MARSH_MALLOW = registerPlant("marsh_mallow", p -> new FlowerBlock(MobEffects.SATURATION, 0.35F, p),
+		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
 
-	//mushrooms will bonemeal into brown mushrooms for now because i am fake and gay and refuse to make treefeatures
+	//mushrooms will bonemeal into brown mushrooms for now because i am fake and gay and refuse to make treefeatures (so true -gabe)
 	//unless someone would like to texture some mushrooms blocks? and build some giant mushrooms
 	public static MushroomBlock MATSUTAKE = registerPlant("matsutake",p -> new MushroomBlock(TreeFeatures.HUGE_BROWN_MUSHROOM, p),
 		BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).postProcess((state, level, pos) -> pos).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
@@ -44,9 +48,11 @@ public class CCBlocks {
 		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).postProcess((state, level, pos) -> pos).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_LOW_MEDIUM);
 
 	public static FlowerPotBlock POTTED_FOXGLOVE = registerPot("potted_foxglove", p -> new FlowerPotBlock(FOXGLOVE, p), Blocks.flowerPotProperties());
+	public static FlowerPotBlock POTTED_WOLFSBANE = registerPot("potted_wolfsbane", p -> new FlowerPotBlock(WOLFSBANE, p), Blocks.flowerPotProperties());
+	public static FlowerPotBlock POTTED_MARSH_MALLOW = registerPot("potted_marsh_mallow", p -> new FlowerPotBlock(MARSH_MALLOW, p), Blocks.flowerPotProperties());
 
 	public static FlowerPotBlock POTTED_MATSUTAKE = registerPot("potted_matsutake", p -> new FlowerPotBlock(MATSUTAKE, p), Blocks.flowerPotProperties());
-
+	public static FlowerPotBlock POTTED_BUTTON_MUSHROOM = registerPot("potted_button_mushroom", p -> new FlowerPotBlock(BUTTON_MUSHROOM, p), Blocks.flowerPotProperties());
 	public static Cattails CATTAILS = registerCattail("cattails", p -> new Cattails(p),
 		BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(BlockSoundSets.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
 

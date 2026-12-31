@@ -140,6 +140,13 @@ public class CCItems {
 			output.accept(BURNING_MARSHMALLOW_ON_A_STICK);
 
 			output.accept(CCBlocks.CATTAILS);
+			output.accept(CCBlocks.FOXGLOVE);
+			output.accept(CCBlocks.WOLFSBANE);
+			output.accept(CCBlocks.MARSH_MALLOW);
+
+			output.accept(CCBlocks.CHANTERELLE);
+			output.accept(CCBlocks.MATSUTAKE);
+			output.accept(CCBlocks.BUTTON_MUSHROOM);
 		})
 		.build();
 

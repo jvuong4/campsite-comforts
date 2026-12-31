@@ -18,11 +18,14 @@ public class CCModels extends FabricModelProvider {
 	@Override
 	public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
 		blockModelGenerators.createPlantWithDefaultItem(CCBlocks.FOXGLOVE, CCBlocks.POTTED_FOXGLOVE, BlockModelGenerators.PlantType.TINTED);
+		blockModelGenerators.createPlantWithDefaultItem(CCBlocks.WOLFSBANE, CCBlocks.POTTED_WOLFSBANE, BlockModelGenerators.PlantType.TINTED);
+		blockModelGenerators.createPlantWithDefaultItem(CCBlocks.MARSH_MALLOW, CCBlocks.POTTED_MARSH_MALLOW, BlockModelGenerators.PlantType.TINTED);
+
+		blockModelGenerators.createPlantWithDefaultItem(CCBlocks.BUTTON_MUSHROOM, CCBlocks.POTTED_BUTTON_MUSHROOM, BlockModelGenerators.PlantType.TINTED);
 
 		//cattail is freaky
 		//blockModelGenerators.createDoublePlant(CCBlocks.CATTAILS, BlockModelGenerators.PlantType.TINTED);
 	}
-
 
 	@Override
 	public void generateItemModels(ItemModelGenerators itemModelGenerator) {
