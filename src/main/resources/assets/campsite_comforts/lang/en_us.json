@@ -1,2 +1,37 @@
 {
+	"creativeTab.campsite_comforts": "Campsite Comforts",
+
+	"block.campsite_comforts.foxglove": "Foxglove",
+	"block.campsite_comforts.wolfsbane": "Wolfsbane",
+	"block.campsite_comforts.marsh_mallow": "Marsh Mallow",
+	"block.campsite_comforts.dandelion_puff": "Dandelion Puff",
+	"block.campsite_comforts.marigold_bush": "Marigold Bush",
+	"block.campsite_comforts.milkweed_bush": "Milkweed Bush",
+	"block.campsite_comforts.cattails": "Cattails",
+	"block.campsite_comforts.daffodil": "Daffodil",
+	"block.campsite_comforts.poets_daffodil": "Poet's Daffodil",
+	"block.campsite_comforts.matsutake": "Matsutake",
+	"block.campsite_comforts.chanterelle": "Chanterelle",
+	"block.campsite_comforts.button_mushroom": "Button Mushroom",
+	"block.campsite_comforts.morel": "Morel",
+	"block.campsite_comforts.bolete": "Bolete",
+	"block.campsite_comforts.satans_bolete": "Satan's Bolete",
+
+	"lore.campsite_comforts.foxglove": "A flower that can be crafted into Dye or placed in a Flower Pot.",
+	"lore.campsite_comforts.wolfsbane": "A flower that can be crafted into Dye or placed in a Flower Pot.",
+	"lore.campsite_comforts.marsh_mallow": "A flower that can be crafted into Dye or placed in a Flower Pot.",
+	"lore.campsite_comforts.dandelion_puff": "A flower that can be crafted into Dye or placed in a Flower Pot.",
+	"lore.campsite_comforts.marigold_bush": "A flower that can be crafted into Dye or placed in a Flower Pot.",
+	"lore.campsite_comforts.milkweed_bush": "A flower that can be crafted into Dye or placed in a Flower Pot.",
+	"lore.campsite_comforts.cattails": "Fluffy hot dogs, very nutritious.",
+	"lore.campsite_comforts.daffodil": "A flower that can be crafted into Dye or placed in a Flower Pot.",
+	"lore.campsite_comforts.poets_daffodil": "A flower that can be crafted into Dye or placed in a Flower Pot.",
+
+	"item.campsite_comforts.marshmallow": "Marshmallow",
+	"item.campsite_comforts.marshmallow_stick": "Marshmallow on a Stick",
+	"item.campsite_comforts.cooked_marshmallow": "Cooked Marshmallow",
+	"item.campsite_comforts.cooked_marshmallow_stick": "Cooked Marshmallow on a Stick",
+	"item.campsite_comforts.burnt_marshmallow": "Burnt Marshmallow",
+	"item.campsite_comforts.burnt_marshmallow_stick": "Burnt Marshmallow on a Stick",
+	"item.campsite_comforts.burning_marshmallow_stick": "Burning Marshmallow on a Stick"
 }
