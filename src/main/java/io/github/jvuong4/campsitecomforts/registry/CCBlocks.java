@@ -44,7 +44,7 @@ public class CCBlocks {
 		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).postProcess((state, level, pos) -> pos).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_MEDIUM);
 	//TODO: give button mushrooms unique behavior slighly different from other mushrooms
 		//they need to be able to spread regardless of light level
-	public static MushroomBlock BUTTON_MUSHROOM = registerPlant("button_mushroom",p -> new MushroomBlock(TreeFeatures.HUGE_BROWN_MUSHROOM, p),
+	public static ButtonMushroom BUTTON_MUSHROOM = registerPlant("button_mushroom",p -> new ButtonMushroom(TreeFeatures.HUGE_BROWN_MUSHROOM, p),
 		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).postProcess((state, level, pos) -> pos).pushReaction(PushReaction.POPPED), true, ContextIntProviders.COMPOSTABLE_LOW_MEDIUM);
 
 	public static FlowerPotBlock POTTED_FOXGLOVE = registerPot("potted_foxglove", p -> new FlowerPotBlock(FOXGLOVE, p), Blocks.flowerPotProperties());
