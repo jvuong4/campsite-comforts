@@ -27,6 +27,9 @@
 	"lore.campsite_comforts.daffodil": "A flower that can be crafted into Dye or placed in a Flower Pot.",
 	"lore.campsite_comforts.poets_daffodil": "A flower that can be crafted into Dye or placed in a Flower Pot.",
 
+	"lore.campsite_comforts.matsutake": "An item that can used to make Mushroom Stew. It only grows in darkness.",
+	"lore.campsite_comforts.button_mushroom": "An item that can used to make Mushroom Stew. It spreads regardless of light level.",
+
 	"item.campsite_comforts.marshmallow": "Marshmallow",
 	"item.campsite_comforts.marshmallow_stick": "Marshmallow on a Stick",
 	"item.campsite_comforts.cooked_marshmallow": "Cooked Marshmallow",
